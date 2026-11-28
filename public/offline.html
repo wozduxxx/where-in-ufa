@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eeefe9" />
+<title>Нет связи — Где в Уфе</title>
+<style>
+  @font-face { font-family: "Neucha"; src: url(/fonts/neucha-cyrillic-400.woff2) format("woff2"); }
+  @font-face { font-family: "Onest"; src: url(/fonts/onest-cyrillic-400.woff2) format("woff2"); }
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; background: #eeefe9 url(/map/tex/paper.png); color: #2f3237; font: 17px/1.5 "Onest", system-ui, sans-serif; padding: 24px; box-sizing: border-box; }
+  main { max-width: 420px; text-align: center; }
+  h1 { font: 34px/1.1 "Neucha", cursive; margin: 16px 0 8px; }
+  p { margin: 0 0 20px; color: #5e636a; }
+  button { min-height: 50px; padding: 0 22px; border: 0; border-radius: 16px; background: #2f3237; color: #fff; font: 500 16px "Onest", sans-serif; }
+  svg { width: 88px; height: 88px; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M14 30c10-6 20 6 30 0s20-6 30 0M14 46c10-6 20 6 30 0s20-6 30 0M14 62c10-6 20 6 30 0s20-6 30 0" fill="none" stroke="#4a7cab" stroke-width="3" stroke-linecap="round"/></svg>
+  <h1>Связь уплыла по Белой</h1>
+  <p>Эта страница ещё не сохранена на устройстве. Когда интернет вернётся, карта откроется сама.</p>
+  <button type="button" onclick="location.reload()">Попробовать снова</button>
+</main>
+<script>window.addEventListener("online", function () { location.reload(); });</script>
+</body>
+</html>

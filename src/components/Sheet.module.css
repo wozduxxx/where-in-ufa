@@ -1,0 +1,26 @@
+.sheet {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 20;
+  display: flex; flex-direction: column;
+  background: var(--sheet-solid);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 26px 26px 0 0;
+  box-shadow: var(--shadow-sheet);
+  border-top: 1px solid rgba(255,255,255,0.8);
+  will-change: transform;
+  touch-action: none;
+}
+.grab { flex: none; padding: 8px 0 0; touch-action: none; cursor: grab; }
+.grab:active { cursor: grabbing; }
+.handle {
+  display: block; margin: 0 auto 4px; width: 56px; height: 22px; border: 0; background: transparent; position: relative;
+}
+.handle::before {
+  content: ""; position: absolute; left: 10px; right: 10px; top: 8px; height: 5px; border-radius: 3px; background: rgba(47,50,55,0.22);
+}
+.body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  padding-bottom: calc(24px + var(--safe-b));
+  -webkit-overflow-scrolling: touch;
+}
+.body[data-snap="peek"] { overflow: hidden; }

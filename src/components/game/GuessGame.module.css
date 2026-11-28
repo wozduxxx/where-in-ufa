@@ -1,0 +1,11 @@
+.invite, .game { padding: 20px; border-radius: 24px; background: #f6f3ea; border: 1.5px dashed rgba(47,50,55,0.2); display: grid; gap: 12px; }
+.invite p { margin: 0; }
+.invite button, .again { justify-self: start; min-height: 46px; padding: 0 18px; border-radius: 14px; border: 1.5px solid var(--graphite); background: #fff; font-weight: 500; }
+.progress { font-family: var(--font-hand); font-size: 18px; color: var(--graphite-soft); }
+.art { display: grid; place-items: center; min-height: 180px; }
+.art img { max-height: 220px; width: auto; height: auto; }
+.options { display: grid; gap: 8px; }
+.options button { min-height: 50px; border-radius: 14px; border: 1.5px solid rgba(47,50,55,0.16); background: #fff; font-size: 16px; font-weight: 500; transition: background 150ms, border-color 150ms; }
+.options button[data-state="right"] { background: #e3f2dc; border-color: #3f8e43; }
+.options button[data-state="wrong"] { background: #fbe3e1; border-color: #d2433b; }
+.result { margin: 0; font-size: 18px; }

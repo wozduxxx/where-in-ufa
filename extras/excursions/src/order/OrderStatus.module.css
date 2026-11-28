@@ -1,0 +1,27 @@
+.wrap { display: grid; gap: 16px; }
+.thanks, .changed { padding: 14px 16px; border-radius: 16px; font-size: 15px; }
+.thanks { background: #eaf5e6; border: 1px solid #bfdcb4; }
+.changed { background: #e8eefb; border: 1px solid #bccbef; }
+.card { padding: 20px; border-radius: 24px; background: var(--sheet); box-shadow: 0 0 0 1px rgba(47,50,55,0.06), 0 12px 30px -24px rgba(36,40,46,0.4); display: grid; gap: 14px; }
+.status { margin: 0; font-family: var(--font-hand); font-weight: 400; font-size: 30px; line-height: 1.1; }
+.status[data-status="agreed"], .status[data-status="done"] { color: #2f7a33; }
+.status[data-status="declined"], .status[data-status="cancelled"] { color: #a33a31; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; align-items: center; gap: 10px; color: var(--graphite-soft); }
+.steps li::before { content: counter(s); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 2px solid rgba(47,50,55,0.2); font-family: var(--font-hand); font-size: 15px; flex: none; }
+.steps li[data-done="true"] { color: var(--graphite); }
+.steps li[data-done="true"]::before { content: "✓"; background: var(--graphite); border-color: var(--graphite); color: #fff; }
+.agreed { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.agreed div { padding: 14px; border-radius: 16px; background: #f3f7ef; display: grid; gap: 2px; }
+.agreed span { font-size: 13px; color: var(--graphite-soft); }
+.agreed b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.note { margin: 0; padding: 14px 16px; border-radius: 16px; background: #fbf8ef; border-left: 3px solid #d7b462; display: grid; gap: 4px; }
+.note span { font-size: 13px; color: var(--graphite-soft); }
+.h { margin: 0; font-family: var(--font-hand); font-weight: 400; font-size: 24px; }
+.dl { margin: 0; display: grid; grid-template-columns: minmax(120px, auto) 1fr; gap: 8px 16px; }
+.dl dt { color: var(--graphite-soft); font-size: 14px; }
+.dl dd { margin: 0; }
+@media (max-width: 480px) { .dl { grid-template-columns: 1fr; gap: 2px; } .dl dd { margin-bottom: 8px; } }
+.muted { margin: 0; font-size: 14px; color: var(--graphite-soft); }
+.linkBtn { border: 0; background: none; padding: 0; text-decoration: underline; color: var(--graphite); }
+.back { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 14px; background: var(--graphite); color: #fff; text-decoration: none; font-weight: 500; }

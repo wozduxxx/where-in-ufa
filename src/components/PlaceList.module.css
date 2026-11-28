@@ -1,0 +1,34 @@
+.wrap { padding: 4px 16px 20px; display: grid; gap: 6px; }
+.search {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 50px; padding: 0 14px; margin-bottom: 6px;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 0 0 1.5px rgba(47,50,55,0.1), 0 6px 14px -10px rgba(47,50,55,0.3);
+  color: var(--graphite-soft);
+}
+.search:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; min-width: 0; height: 48px; }
+.search input::placeholder { color: #9a9da2; }
+
+.group { padding-top: 10px; }
+.groupTitle { margin: 6px 4px 4px; font-family: var(--font-hand); font-weight: 400; font-size: 21px; color: var(--c); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.item {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px; min-height: 64px;
+  border: 0; border-radius: 14px; background: transparent; text-align: left;
+  transition: background 120ms;
+}
+.item:hover { background: rgba(47,50,55,0.05); }
+.item:active { background: rgba(47,50,55,0.09); }
+.thumb { flex: none; width: 64px; height: 48px; display: grid; place-items: center; }
+.thumb img { max-width: 64px; max-height: 48px; width: auto; height: auto; object-fit: contain; }
+.thumbDot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent); }
+.meta { display: grid; min-width: 0; }
+.name { font-weight: 500; font-size: 15.5px; line-height: 1.3; letter-spacing: -0.005em; }
+.addr { font-size: 13.5px; color: var(--graphite-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inRoute { margin-left: auto; flex: none; font-family: var(--font-hand); font-size: 15px; color: var(--graphite-soft); }
+.empty { padding: 24px 8px; text-align: center; color: var(--graphite-soft); }
+.reset { min-height: 48px; padding: 0 20px; border-radius: 14px; border: 1.5px solid rgba(47,50,55,0.2); background: #fff; font-weight: 500; }
+.game { margin-top: 18px; }

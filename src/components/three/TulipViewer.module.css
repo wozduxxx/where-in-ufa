@@ -1,0 +1,49 @@
+.poster { display: grid; gap: 6px; }
+.open {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; padding: 0 18px; border-radius: 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 6%, #fff);
+  color: var(--graphite); font-weight: 500; font-size: 15px;
+}
+.open:disabled { opacity: 0.6; cursor: default; }
+.note { margin: 0; font-size: 13.5px; color: var(--graphite-soft); }
+
+.viewer {
+  position: relative; height: 340px; margin: 0 -8px; border-radius: 22px; overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 50% 75%, rgba(210, 67, 59, 0.08), transparent 70%),
+    #f6f5f0 url(/map/tex/paper.png);
+  box-shadow: 0 0 0 1px rgba(47,50,55,0.08) inset;
+  touch-action: none;
+}
+.canvas { position: absolute; inset: 0; }
+.state {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center;
+  font-family: var(--font-hand); font-size: 19px; padding: 16px;
+}
+.state p { margin: 0; font-family: var(--font-ui); font-size: 15px; }
+.ghost { opacity: 0.35; filter: grayscale(0.4); animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: 0.6; } }
+.retry { min-height: 46px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--graphite); color: #fff; font-family: var(--font-ui); font-weight: 500; }
+
+.bubble {
+  position: absolute; left: 0; top: 0; z-index: 2; max-width: min(200px, 52%);
+  padding: 8px 12px; border-radius: 14px; background: #fff; box-shadow: 0 6px 16px -8px rgba(36,40,46,0.45), 0 0 0 1.5px var(--graphite);
+  font-family: var(--font-hand); font-size: 16px; line-height: 1.2; pointer-events: none;
+  transition: opacity 200ms;
+  will-change: transform;
+}
+.bubble::after {
+  content: ""; position: absolute; bottom: -7px; width: 12px; height: 12px; background: #fff;
+  border-right: 1.5px solid var(--graphite); border-bottom: 1.5px solid var(--graphite); transform: rotate(45deg);
+}
+.bubble[data-side="l"]::after { left: 10px; transform: rotate(45deg) skew(8deg, 8deg); }
+.bubble[data-side="r"]::after { right: 10px; }
+
+.tools { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3; display: flex; gap: 8px; justify-content: center; }
+.tools button {
+  min-height: 40px; padding: 0 14px; border-radius: 12px; border: 0;
+  background: rgba(251,251,248,0.92); box-shadow: 0 2px 8px -4px rgba(0,0,0,0.3), 0 0 0 1px rgba(47,50,55,0.1);
+  font-size: 14px; font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) { .ghost { animation: none; } .bubble { transition: none; } }

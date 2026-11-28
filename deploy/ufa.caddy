@@ -1,0 +1,26 @@
+# «Где в Уфе». Кладётся к соседним сайтам Caddy сервера Bers Drop: /opt/edge/sites/ufa.caddy
+# После правки: docker exec bers-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+# Как у Outwork: основной адрес — домен, www ведёт на него. Сертификаты Caddy выпускает сам.
+
+(ufa_site) {
+	# тайлы, озвучку и модель отдаём как есть: карта читает тайлы кусками (Range), сжатие их сломало бы
+	@compressible not path /tiles/* /audio/* /models/*
+	encode @compressible zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy ufa-web:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+where-in-ufa.ru {
+	import ufa_site
+}
+
+www.where-in-ufa.ru {
+	redir https://where-in-ufa.ru{uri} permanent
+}
+
+# Прежний временный адрес ведёт на домен.
+ufa.195.208.122.252.sslip.io {
+	redir https://where-in-ufa.ru{uri} permanent
+}

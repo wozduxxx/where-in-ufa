@@ -1,0 +1,28 @@
+# «Где в Уфе» на сервере рядом с Bers Drop. HTTPS выдаёт общий Caddy через сеть bers-edge.
+# Имя службы с приставкой ufa-: Docker делает имя службы адресом в общей сети bers-edge,
+# короткое имя вроде web перехватило бы запросы соседних сайтов.
+# Сайт ознакомительный: без базы данных и секретов, всё содержимое внутри образа.
+# Запуск: cd /home/deploy/ufa-guide && docker compose -f deploy/compose.server.yaml up -d
+name: ufa
+
+services:
+  ufa-web:
+    image: ufa-web:current
+    container_name: ufa-web
+    networks: [edge]
+    mem_limit: 256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /app/.next/cache:size=64m,uid=100,gid=101
+      - /tmp:size=16m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+networks:
+  edge:
+    external: true
+    name: bers-edge
